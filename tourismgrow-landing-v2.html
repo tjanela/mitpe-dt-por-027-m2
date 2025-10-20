@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TourismGrow - Plataforma Digital Tudo-em-Um para Negócios de Turismo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Portugal-authentic Brand Tokens */
+            --ink: #2B2F33;
+            --white: #FFFFFF;
+            --off-white: #F9F7F3;
+            --blue-pt: #004C8C;
+            --terracotta: #B5522F;
+            --sand: #F3D9A3;
+            --olive: #8C9E6D;
+            --sky: #4FA3D1;
+            --coral: #F26C63;
+
+            /* Semantic Aliases */
+            --color-bg: var(--off-white);
+            --color-text: var(--ink);
+            --brand-primary: var(--blue-pt);
+            --brand-secondary: var(--terracotta);
+            --brand-accent-1: var(--sky);
+            --brand-accent-2: var(--coral);
+            --surface: var(--white);
+            --border: color-mix(in srgb, var(--blue-pt) 12%, transparent);
+            --muted: color-mix(in srgb, var(--ink) 60%, transparent);
+            --success: var(--olive);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background: var(--color-bg);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Focus Visible Styles */
+        *:focus-visible {
+            outline: 3px solid var(--brand-accent-1);
+            outline-offset: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--surface);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--brand-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "✈";
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-links a:not(.nav-cta):hover::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--brand-primary);
+        }
+
+        .nav-cta {
+            background: var(--brand-secondary);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(181, 82, 47, 0.3);
+        }
+
+        .nav-cta:hover {
+            background: color-mix(in srgb, var(--brand-secondary) 85%, black);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(181, 82, 47, 0.4);
+        }
+
+        .nav-cta:active {
+            transform: translateY(0);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--border);
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text);
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:hover {
+            background: var(--border);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--sky) 100%);
+            color: var(--white);
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .hero .price-highlight {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .price-highlight strong {
+            color: var(--sand);
+            font-size: 1.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-primary {
+            background: var(--brand-secondary);
+            color: var(--white);
+            box-shadow: 0 6px 25px rgba(181, 82, 47, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: color-mix(in srgb, var(--brand-secondary) 85%, black);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(181, 82, 47, 0.5);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--brand-primary);
+            box-shadow: 0 6px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--off-white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: var(--color-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--color-text);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: var(--brand-accent-1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 5rem 0;
+            background: var(--surface);
+        }
+
+        .benefits-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .benefit-item.visible {
+            animation: slideInLeft 0.6s ease forwards;
+        }
+
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--sky));
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .benefit-text h3 {
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+            font-size: 1.2rem;
+        }
+
+        .benefit-text p {
+            color: var(--muted);
+        }
+
+        .benefits-visual {
+            background: linear-gradient(135deg, var(--brand-primary), var(--sky));
+            border-radius: 20px;
+            padding: 3rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefits-visual::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .benefits-visual h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefits-visual ul {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefits-visual li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .benefits-visual li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--olive);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 5rem 0;
+            background: var(--color-bg);
+        }
+
+        .pricing-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 3px solid var(--brand-secondary);
+            position: relative;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .pricing-card.visible {
+            animation: scaleIn 0.6s ease forwards;
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-secondary);
+            color: var(--white);
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--brand-primary);
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1.5rem;
+            color: var(--muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 0;
+            background: var(--surface);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--color-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-card.visible {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .testimonial-card::before {
+            content: """;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--brand-primary);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--color-text);
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--sky) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--ink);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--sand);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(-10%, -10%);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .benefits-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .price {
+                font-size: 3rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">TourismGrow</div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">Funcionalidades</a></li>
+                <li><a href="#benefits">Benefícios</a></li>
+                <li><a href="#pricing">Preços</a></li>
+                <li><a href="#testimonials">Testemunhos</a></li>
+                <li><a href="#cta" class="nav-cta">Comece Gratuitamente</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Tudo o Que o Seu Negócio de Turismo Precisa para Crescer</h1>
+                <p class="subtitle">Pare de fazer malabarismos com várias ferramentas. Obtenha o seu website, email, redes sociais e suite de produtividade—tudo numa plataforma simples.</p>
+                <div class="price-highlight">A partir de apenas <strong>€49/mês</strong> - Sem contratos, sem complexidade</div>
+                <div class="cta-buttons">
+                    <a href="#cta" class="btn btn-primary">Comece o Seu Teste Grátis</a>
+                    <a href="#features" class="btn btn-secondary">Veja o Que Está Incluído</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tudo o Que Precisa Num Único Pacote</h2>
+                <p>Sem competências técnicas necessárias. Sem taxas ocultas. Apenas tudo o que precisa para gerir e fazer crescer o seu negócio de turismo.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Domínio Personalizado</h3>
+                    <p>Obtenha o seu próprio nome de domínio profissional (como oseunegogio.pt) que cria confiança com os viajantes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>Website Profissional</h3>
+                    <p>Templates de website bonitos e mobile-friendly desenhados especificamente para negócios de turismo. Fácil de atualizar, sem programação.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h3>Email Profissional</h3>
+                    <p>Endereços de email profissionais (@oseunegogio.pt) para si e a sua equipa. Pareça profissional, construa credibilidade.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Gestor de Redes Sociais</h3>
+                    <p>Agende publicações, gira todas as suas contas sociais num só lugar, e interaja com viajantes sem esforço.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗂️</div>
+                    <h3>Suite de Produtividade</h3>
+                    <p>Calendário partilhado, gestão de tarefas e armazenamento na cloud. Mantenha a sua equipa organizada e os seus ficheiros acessíveis em qualquer lugar.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Painel de Análise</h3>
+                    <p>Veja como os visitantes o encontram, no que estão interessados, e tome decisões mais inteligentes para crescer o seu negócio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Construído para Negócios de Turismo Como o Seu</h2>
+                <p>Compreendemos os desafios únicos de gerir uma casa de turismo rural, empresa de tours ou atração turística.</p>
+            </div>
+            <div class="benefits-content">
+                <ul class="benefits-list">
+                    <li class="benefit-item">
+                        <div class="benefit-icon">⚡</div>
+                        <div class="benefit-text">
+                            <h3>Poupe Horas Todas as Semanas</h3>
+                            <p>Pare de alternar entre múltiplas ferramentas. Gira o seu website, email e redes sociais a partir de um único painel.</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">💰</div>
+                        <div class="benefit-text">
+                            <h3>Poupe Centenas Todos os Meses</h3>
+                            <p>Substitua 5-6 subscrições diferentes com uma plataforma acessível. Mais orçamento para promover o seu negócio.</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">🎯</div>
+                        <div class="benefit-text">
+                            <h3>Foque-se nos Hóspedes, Não na Tecnologia</h3>
+                            <p>Ferramentas simples e intuitivas que funcionam como pensa. Gaste menos tempo com tecnologia e mais tempo a criar experiências.</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">📈</div>
+                        <div class="benefit-text">
+                            <h3>Aumente a Sua Presença Online</h3>
+                            <p>Ferramentas profissionais que o ajudam a alcançar mais viajantes, obter mais reservas e construir a sua reputação.</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="benefits-visual">
+                    <h3>O Que Obtém Hoje</h3>
+                    <ul>
+                        <li>Website profissional online em minutos</li>
+                        <li>Configuração de domínio personalizado incluída</li>
+                        <li>Contas de email para toda a sua equipa</li>
+                        <li>Ferramentas de agendamento de redes sociais</li>
+                        <li>Armazenamento na cloud para fotos e documentos</li>
+                        <li>Calendário partilhado e listas de tarefas</li>
+                        <li>Garantia de devolução do dinheiro em 30 dias</li>
+                        <li>Suporte especializado gratuito quando precisar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Preços Simples e Transparentes</h2>
+                <p>Um preço. Tudo incluído. Sem surpresas.</p>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-badge">MAIS POPULAR</div>
+                <h3>Pacote Completo</h3>
+                <div class="price">€49<span>/mês</span></div>
+                <p style="color: var(--muted); margin-bottom: 2rem;">Teste grátis de 30 dias • Cancele a qualquer momento • Sem taxas de instalação</p>
+                <ul class="pricing-features">
+                    <li>Nome de domínio personalizado (oseunegogio.pt)</li>
+                    <li>Website profissional com design mobile</li>
+                    <li>Até 10 contas de email profissionais</li>
+                    <li>Gestão de redes sociais para todas as plataformas</li>
+                    <li>Calendário de equipa e gestão de tarefas</li>
+                    <li>100GB de armazenamento na cloud</li>
+                    <li>Painel de análise e relatórios</li>
+                    <li>Suporte ao cliente 24/7</li>
+                    <li>Atualizações e novas funcionalidades gratuitas</li>
+                </ul>
+                <a href="#cta" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Comece o Seu Teste Grátis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Confiado por Negócios de Turismo em Todo o Mundo</h2>
+                <p>Veja como o TourismGrow está a ajudar negócios como o seu a poupar tempo e crescer</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Como proprietária de uma pequena casa de turismo rural, estava sobrecarregada a gerir múltiplas plataformas. O TourismGrow colocou tudo num só lugar. Poupei mais de €200/mês e horas de trabalho todas as semanas!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>Maria Costa</h4>
+                            <p>Casa do Vale, Douro</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As ferramentas de redes sociais por si só valem a pena. Posso agendar um mês de publicações numa tarde. As minhas reservas online aumentaram 45% desde que mudei para o TourismGrow."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div class="author-info">
+                            <h4>João Silva</h4>
+                            <p>Aventuras Serra da Estrela, Covilhã</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Não sou nada experiente em tecnologia, mas o TourismGrow tornou tudo tão fácil. O meu website parece incrível, o meu email é profissional, e finalmente sinto que tenho controlo da minha presença online."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AP</div>
+                        <div class="author-info">
+                            <h4>Ana Pereira</h4>
+                            <p>Tours Históricos de Lisboa, Lisboa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <h2>Pronto para Fazer Crescer o Seu Negócio de Turismo?</h2>
+            <p>Junte-se a centenas de negócios de turismo a poupar tempo e dinheiro com o TourismGrow</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Comece o Seu Teste Grátis de 30 Dias</a>
+                <a href="#" class="btn btn-secondary">Agende uma Demonstração</a>
+            </div>
+            <p style="margin-top: 1.5rem; opacity: 0.9; font-size: 0.95rem;">✓ Sem cartão de crédito necessário • ✓ Instalação em minutos • ✓ Cancele a qualquer momento</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TourismGrow</h3>
+                    <p>A plataforma tudo-em-um desenhada especificamente para micro e pequenos negócios de turismo.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Produto</h3>
+                    <ul>
+                        <li><a href="#features">Funcionalidades</a></li>
+                        <li><a href="#pricing">Preços</a></li>
+                        <li><a href="#">Casos de Estudo</a></li>
+                        <li><a href="#">Roteiro</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Centro de Ajuda</a></li>
+                        <li><a href="#">Tutoriais em Vídeo</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Guia de Marketing Turístico</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Empresa</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Serviço</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TourismGrow. Todos os direitos reservados. Construído para empreendedores de turismo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            const isExpanded = navLinks.classList.toggle('active');
+            mobileMenuToggle.setAttribute('aria-expanded', isExpanded);
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.feature-card, .benefit-item, .testimonial-card, .pricing-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add stagger animation delay to feature cards
+        document.querySelectorAll('.feature-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Add stagger animation delay to benefit items
+        document.querySelectorAll('.benefit-item').forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.15}s`;
+        });
+
+        // Add stagger animation delay to testimonial cards
+        document.querySelectorAll('.testimonial-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
